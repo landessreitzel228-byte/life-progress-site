@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background Layer -->
+  <rect width="512" height="512" fill="#F7F8F5" rx="114" />
+  
+  <!-- Safe zone centered 3x3 Grid (total grid width 264px, each cell 72px, gap 24px) -->
+  <!-- Start X: 124, Start Y: 124 -->
+  <!-- Row 1: Cell 1 (past), Cell 2 (past), Cell 3 (past) -->
+  <rect x="124" y="124" width="72" height="72" rx="18" fill="#719477" />
+  <rect x="220" y="124" width="72" height="72" rx="18" fill="#719477" />
+  <rect x="316" y="124" width="72" height="72" rx="18" fill="#719477" />
+  
+  <!-- Row 2: Cell 4 (past), Cell 5 (THIS WEEK - highlighted), Cell 6 (future) -->
+  <rect x="124" y="220" width="72" height="72" rx="18" fill="#719477" />
+  <!-- Center Cell: Current Week (#A5C6A1 with #456B4E crisp stroke) -->
+  <rect x="220" y="220" width="72" height="72" rx="18" fill="#A5C6A1" stroke="#456B4E" stroke-width="6" />
+  <rect x="316" y="220" width="72" height="72" rx="18" fill="#DDE3DB" />
+  
+  <!-- Row 3: Cell 7 (future), Cell 8 (future), Cell 9 (future) -->
+  <rect x="124" y="316" width="72" height="72" rx="18" fill="#DDE3DB" />
+  <rect x="220" y="316" width="72" height="72" rx="18" fill="#DDE3DB" />
+  <rect x="316" y="316" width="72" height="72" rx="18" fill="#DDE3DB" />
+</svg>
