@@ -13,7 +13,7 @@ function mesh(g,m){const o=new THREE.Mesh(g,m);scene.add(o);return o}
 function texture(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function gradient(w,h,stops,mode){return texture(w,h,c=>{const g=mode==='floor'?c.createRadialGradient(w/2,h/2,w/2*12.2/18,w/2,h/2,w/2):mode==='radial'?c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2):c.createLinearGradient(0,0,0,h);stops.forEach(([p,v])=>g.addColorStop(p,v));c.fillStyle=g;c.fillRect(0,0,w,h)})}
 const painted=(map,opts={})=>new THREE.MeshBasicMaterial({map,...opts});
-for(const [radius,n,side,stops] of [[18,160,THREE.BackSide,[[0,'#d0dfce'],[.2,'#e4ede3'],[.6,'#e4ede3'],[.86,'#d7e5d6'],[1,'#b8cdb8']]],[12.2,120,THREE.FrontSide,[[0,'#dbe7d9'],[.3,'#f7f8f5'],[.8,'#eaf1e8'],[1,'#c7d9c8']]]])mesh(new THREE.CylinderGeometry(radius,radius,6.2,n,1,true),painted(gradient(4,256,stops),{side})).position.y=3.1;
+for(const [radius,n,side,stops] of [[18,160,THREE.BackSide,[[0,'#ffffff'],[.35,'#ffffff'],[.65,'#fbfdf9'],[.86,'#e9f2e8'],[1,'#d2e4d1']]],[12.2,120,THREE.FrontSide,[[0,'#ffffff'],[.35,'#ffffff'],[.7,'#fbfdf9'],[.88,'#e9f2e8'],[1,'#d2e4d1']]]])mesh(new THREE.CylinderGeometry(radius,radius,6.2,n,1,true),painted(gradient(4,256,stops),{side})).position.y=3.1;
 mesh(new THREE.CircleGeometry(18,160),painted(gradient(1024,1024,[[0,'#b0c4b2'],[.55,'#d4dfcf'],[1,'#becfbc']],'floor'))).rotation.x=-Math.PI/2;
 const pathTiles=new THREE.InstancedMesh(new THREE.PlaneGeometry(.19,.19),new THREE.MeshBasicMaterial({color:0x719477,transparent:true,opacity:.43,side:THREE.DoubleSide}),36*260);
 const tileTransform=new THREE.Object3D();
@@ -29,7 +29,7 @@ for(let row=0;row<260;row++){
  }
 }
 pathTiles.material.color.set(0xffffff);pathTiles.material.opacity=.7;scene.add(pathTiles);const ceiling=mesh(new THREE.CircleGeometry(18,160),new THREE.MeshBasicMaterial({color:0xf4f7ef,side:THREE.BackSide}));ceiling.rotation.x=-Math.PI/2;ceiling.position.y=6.2;
-scene.fog=new THREE.Fog(0xe4ede3,10,46);
+scene.fog=new THREE.Fog(0xf9fcf8,18,60);
 const pics=[],loader=new THREE.TextureLoader(),pw=1.36,ph=pw*763/567;
 const halo=painted(gradient(256,256,[[0,'#fffffff2'],[.35,'#fffffff2'],[1,'#ffffff00']],'radial'),{transparent:true,depthWrite:false});
 const shadow=painted(gradient(256,256,[[0,'#785a3247'],[.25,'#785a3247'],[1,'#785a3200']],'radial'),{transparent:true,depthWrite:false});
@@ -83,6 +83,7 @@ document.querySelectorAll('#showcase article').forEach((card,i)=>{
  card.tabIndex=0;card.setAttribute('role','button');card.onclick=()=>openArt(i);
  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArt(i)}};
 });
+
 
 
 
