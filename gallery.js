@@ -64,7 +64,6 @@ function plane(w,h,z,m,x=0,y=0){const o=new THREE.Mesh(new THREE.PlaneGeometry(w
 plane(2.1*pw,1.75*ph,.005,halo,0,.05);plane(1.25*pw,1.18*ph,.01,shadow,.05,-.06);const frame=new THREE.Mesh(new THREE.BoxGeometry(pw+.07,ph+.07,.06),mat(0x8a9b82));frame.position.z=.045;group.add(frame);const pic=plane(pw,ph,.077,panels[i]);pic.userData={i:i,group,a,rad,outer};pics.push(pic);plane(.92,.92*260/640,.02,labels[i],-pw/2+.46,-ph/2-.42)}}
 let target=.14+(innerHeight>innerWidth?.9*Math.PI/18:0),angle=target+.16,focus=null,start=null,drag=false;const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function walk(d){focus=null;target-=d}back.onclick=()=>walk(-Math.PI/24);forward.onclick=()=>walk(Math.PI/24);
-host.onwheel=e=>{if(Math.abs(e.deltaY)>0){e.preventDefault();walk(e.deltaY*.00055)}};host.addEventListener('wheel',host.onwheel,{passive:false});host.onwheel=null;
 host.onpointerdown=e=>{start=[e.clientX,e.clientY];drag=false;host.setPointerCapture(e.pointerId)};host.onpointermove=e=>{if(start&&Math.abs(e.clientX-start[0])>3){walk((start[0]-e.clientX)*.004);start[0]=e.clientX;drag=true}};
 host.onpointerup=e=>{start=null;if(drag)return;const rect=host.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),cam);const hit=ray.intersectObjects(pics)[0]?.object;if(!hit)focus=null;if(hit){if(focus===hit)openPoster(hit.userData.i);focus=hit;target=angle+Math.atan2(Math.sin(hit.userData.a-angle),Math.cos(hit.userData.a-angle))}};
 document.addEventListener('keydown',e=>{if(dlg.open)return;if(e.key==='Escape')focus=null;if(e.key==='ArrowRight')walk(.13);if(e.key==='ArrowLeft')walk(-.13)});
@@ -83,6 +82,7 @@ document.querySelectorAll('#showcase article').forEach((card,i)=>{
  card.tabIndex=0;card.setAttribute('role','button');card.onclick=()=>openArt(i);
  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArt(i)}};
 });
+
 
 
 
