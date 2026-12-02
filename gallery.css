@@ -11,3 +11,6 @@
 #showcase::before,#weeks::before,#story::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("botanical-background.png");background-size:cover;background-position:center 65%;opacity:.14;pointer-events:none}
 #showcase{background-color:#e4ede3}#weeks{background-color:#f7f8f5}#story{background-color:#e4ede3}
 #showcase article{background-color:rgba(247,250,245,.93)}#showcase article:nth-child(2){background-color:rgba(235,217,204,.93)}#showcase article:nth-child(3){background-color:rgba(241,233,205,.93)}
+#showcase,#weeks,#story{background-image:linear-gradient(rgba(235,244,233,.62),rgba(235,244,233,.62)),url("botanical-background.png");background-size:cover;background-position:center}
+#showcase::before,#weeks::before,#story::before{content:none}
+#showcase article{background-color:rgba(247,250,245,.94)}#showcase article:nth-child(2){background-color:rgba(235,217,204,.94)}#showcase article:nth-child(3){background-color:rgba(241,233,205,.94)}
